@@ -371,8 +371,17 @@
     function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
     document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    function workHTML(list,empty){return list.length?'<div class="works">'+list.map(w=>`<div class="work"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title||'')}">
-<div>${w.title?'<div class="w-title"><span class="w-pre">牠是</span><b>'+esc(w.title)+'</b></div>':''}${w.author?'<div class="w-why"><span class="w-pre">因為</span>'+esc(w.author)+'</div>':''}</div>    </div>`).join('')+'</div>':`<div class="empty">${empty}</div>`}
+    function workHTML(list, empty) {
+  return list.length
+    ? '<div class="works">' + list.map(w => `
+        <div class="work">
+          <img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title || '')}">
+          <div>
+            ${w.title ? '<div class="w-title"><span class="w-pre">牠是</span><b>' + esc(w.title) + '</b></div>' : ''}
+            ${w.author ? '<div class="w-why"><span class="w-pre">因為</span>' + esc(w.author) + '</div>' : ''}
+          </div>
+        </div>
+      `).join('') + '</div>'    : `<div class="empty">${empty}</div>`;}
     $('deadline').textContent=SITE.deadline;
     $('featured').innerHTML=workHTML(SITE.works.filter(w=>w.featured),'🖼️ 本輪精選作品即將登場，快來投稿吧！');
     $('allworks').innerHTML=workHTML(SITE.works,'🖼️ 作品陸續上架中，期待你的投稿！');
