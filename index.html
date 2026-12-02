@@ -378,7 +378,7 @@
           <img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title || '')}">
           <div>
             ${w.title ? '<div class="w-title"><span class="w-pre">牠是</span><b>' + esc(w.title) + '</b></div>' : ''}
-            ${w.author ? '<div class="w-why"><span class="w-pre">因為</span>' + esc(w.author) + '</div>' : ''}
+            ${w.reason ? '<div class="w-why"><span class="w-pre">因為</span>' + esc(w.reason) + '</div>' : ''}
           </div>
         </div>
       `).join('') + '</div>'    : `<div class="empty">${empty}</div>`;}
