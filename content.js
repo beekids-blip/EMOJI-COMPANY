@@ -14,9 +14,9 @@ const SITE = {
     { image: "images/0011.jpg", title: "嘻嘻", reason: "因為我是我", featured: true },
     { image: "images/0012.jpg", title: "拉芙U", reason: "焦慮到變形但還是很滿足", featured: true },
     { image: "images/0016.jpg", title: "爆", reason: "煩死了", featured: true },
-    { image: "images/0017.jpg", title: "無助的紅髮老師", reason: "早上帶小組好吵控制不了", featured: flase },
+    { image: "images/0017.jpg", title: "無助的紅髮老師", reason: "早上帶小組好吵控制不了", featured: false },
     { image: "images/0018.jpg", title: "雜毛精靈", reason: "心事很多但很複雜", featured: true },
-    { image: "images/0020.jpg", title: "緊張", reason: "要開會", featured: flase },
+    { image: "images/0020.jpg", title: "緊張", reason: "要開會", featured: false },
   ],
 
   winners: [
