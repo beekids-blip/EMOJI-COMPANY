@@ -7,7 +7,7 @@ const SITE = {
   qrImage: "images/EDM.JPG",
 
   // ← 貼上 Apps Script 部署後的網頁應用程式網址（結尾是 /exec）
-  apiUrl: "https://script.google.com/macros/s/AKfycbxj_paqEu70Rjkcy-VB4E6WxyhQNFYi2Uf_9A851tdy7GMeXqSgY4VnG6OAPmk7ppS_bg/exec",
+  apiUrl: "",
 
   // 以下是「備用資料」：apiUrl 留空，或試算表讀取失敗時才會顯示
   works: [
