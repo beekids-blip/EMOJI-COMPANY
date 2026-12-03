@@ -1,0 +1,233 @@
+<!-- ============================================================
+     index.html ─ 〈我的情緒百變怪〉網站「內容」含文字與頁面結構
+     style.css ─ 外觀
+     content.js ─ 作品資料／截止日／表單連結
+     app.js ─ 畫面渲染邏輯（排序、分週、放大檢視…）
+     ============================================================ -->
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的情緒百變怪｜Emoji電力公司 2027 情緒管理營</title>
+<meta name="description" content="2027寒假兒童營會《Emoji電力公司》情緒管理營：釋放心中的百變怪，投稿就有機會抽大獎！">
+<meta property="og:title" content="我的情緒百變怪｜Emoji電力公司">
+<meta property="og:image" content="images/keyvisual.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     區塊 A：導覽列（所有頁面共用）
+     按鈕呼叫 app.js 的 go('頁面id') 切換分頁
+     ============================================================ -->
+    <header><div class="nav">
+    <a class="brand" href="#" onclick="go('home');return false">⚡ Emoji 電力公司</a>
+    <ul>
+    <li><button class="on" data-v="home" onclick="go('home')">首頁</button></li>
+    <li><button data-v="submit" onclick="go('submit')">投稿上傳</button></li>
+    <li><button data-v="gallery" onclick="go('gallery')">作品畫廊</button></li>
+    <li><button data-v="signup" onclick="go('signup')">馬上報名</button></li>
+    </ul></div></header>
+
+<!-- ============================================================
+     頁面 1：首頁  id="home"
+     依序：主視覺 → 我該怎麼畫 → 活動規則 → 精選作品 → 得獎名單 → 領獎說明 → 引言 → 報名連結
+     ============================================================ -->
+    <div id="home" class="view on">
+    <!-- 主視覺 Hero：標題、按鈕、海報 -->
+    <div class="hero">
+    <div class="hero-text">
+    <span class="pill">2027 寒假兒童營會・情緒管理營</span>
+    <h1>我的情緒<span>百變怪</span></h1>
+    <p>各位小怪獸們，你們心中是否都有一隻百變怪。<br>每次出現時都是不同形狀，不同顏色。<br>有時有形狀，有時連形狀都不是，讓大家認識牠吧！</p>
+    <div class="dots"><i style="background:var(--c-yellow)"></i><i style="background:var(--c-green)"></i><i style="background:var(--c-purple)"></i><i style="background:var(--c-blue)"></i><i style="background:var(--c-red)"></i></div>
+    <div class="hero-btns">
+    <a class="btn" href="#" onclick="go('submit');return false">立即投稿</a>
+    <a class="btn ghost" href="#rules">活動規則</a>
+    <a class="btn ghost" href="https://beekids-blip.github.io/beekids-Family/index.html" target="_blank" rel="noopener noreferrer">認識我們</a>
+    </div>
+    </div>
+    <div class="poster"><img src="imagesEDM.png" alt="我的情緒百變怪 營會海報">
+    </div>
+    <!-- 手機專用提示：電腦版隱藏 -->
+    <div class="scroll-cue" aria-hidden="true">往下滑，看我該怎麼畫 ▼</div>
+    </div>
+    <main>
+    
+    <!-- 我該怎麼畫：三步驟 -->
+    <section id="howto"><h2>我該怎麼畫</h2><ol class="steps">
+    <li>安靜十秒，<br>感受自己的身體和情緒。</li>
+    <li>拿一張畫紙和筆，選擇下方一個題目：<ol>
+    <li>畫下自己當下的情緒。</li>
+    <li>抽取情境卡，畫下情境中的情緒。</li>
+    <li>抽取情緒卡，畫下你認為牠的樣子。</li></ol></li>
+    <li>投入信箱，等待刊登吧！</li></ol></section>
+    
+    <!-- 活動規則：投稿方式／時間／注意事項／好禮（#deadline 由 app.js 填入截止日） -->
+    <section id="rules"><h2>活動規則</h2><div class="grid rules-grid">
+    <div class="card c1"><h3>📮 投稿方式</h3><ol><li>領取畫紙並完成畫作</li><li>投入投稿信箱</li><li>掃描 QR Code 線上投稿</li></ol></div>
+    <div class="card c2"><h3>⏰ 活動時間</h3><p class="big" id="deadline"></p><p>即日起<br>每三週進行一次抽獎。</p><p>下次抽獎：<br>12/27（日）17:00截止</p></div>
+    <div class="card c3"><h3>📋 注意事項</h3><ol><li>投稿不限次數，但每人僅限一次中獎機會</li><li>可自由創作，但請勿使用不雅文字或圖像</li><li>主辦單位保留作品篩選及展示之權利</li><li>參加活動即視為同意主辦單位於宣傳及展示範圍內使用投稿作品</li></ol></div>
+    <div class="card c4"><h3>🎁 投稿好禮</h3><ol><li>完成投稿就抽出十位獲得小禮物</li><li>累積10張共鳴貼紙，就有機會抽到情緒怪物！</li><li>留下姓名及電話，報名《Emoji電力公司》即可折抵 100 元報名費！</li></ol></div>
+    </div></section>
+    
+    <!-- 本輪精選作品：#featured 由 app.js 填入（試算表「精選畫作」欄＝是 的作品） -->
+    <section><h2>本輪精選作品</h2><div id="featured"></div>
+    <p style="text-align:right"><a class="btn" href="#" onclick="go('gallery');return false">更多作品 →</a></p></section>
+    
+    <!-- 本輪得獎名單：#winners 由 app.js 填入（試算表「得獎項目」欄） -->
+    <section><h2>本輪得獎名單</h2>
+    <p>本輪結算時間：12/27（日）17:00截止</p>
+    <div class="card" id="winners"></div></section>
+    <!-- 領獎說明 -->
+    <section><h2>領獎說明</h2>
+    <div class="card"><ol><li>領獎資格將保留兩週，逾時將不提供兌獎。</li><li>可於 Bee Kids 聚會時間，與行政老師詢問領取。</li><li>若是西門國小的同學，可前往輔導室索取。</li></ol></div></section>
+    <!-- 引言 -->
+    <section class="quote"><div class="big quote-main">怪獸不是為了嚇人而存在，而是我們內心情感的溫柔映照</div>
+    <em><span class="quote-en">Monsters aren't here to scare us, they are gentle reflections of our inner emotions.</span><span class="quote-by">— 畫家 Mateo Dineen 馬特奧·迪寧—</span></em></section>
+    <!-- 前往報名頁 -->
+    <section class="cta"><h2>更多了解情緒百變怪，趕快報名《Emoji電力公司》</h2><a class="btn" href="#" onclick="go('signup'); return false">報名連結 ⚡</a></section>
+    </main></div>
+
+<!-- ============================================================
+     頁面 2：投稿上傳  id="submit"
+     表單嵌入位置 #formEmbed 由 app.js 填入
+     ============================================================ -->
+    <div id="submit" class="view"><div class="pagehead"><h1>📮 投稿上傳</h1></div><main>
+    <section><div class="card"><h3>線上投稿</h3><p>掃描 QR Code 或按下按鈕，填寫表單並上傳你的情緒百變怪作品。投稿時留下姓名及電話，報名《Emoji電力公司》即可折抵 100 元報名費！</p>
+    <!-- Google 表單：#formEmbed 由 app.js 嵌入 -->
+    <div id="formEmbed"></div><a class="btn formlink" href="#">若表單沒有顯示，請按這裡開啟表單 ⚡</a></div></section></main></div>
+
+<!-- ============================================================
+     頁面 3：作品畫廊  id="gallery"
+     右上角排序選單 ＋ 作品格線（#allworks 由 app.js 依試算表資料畫出）
+     ============================================================ -->
+     <div id="gallery" class="view">
+     <div class="pagehead sortable">
+     <h1>🖼️ 作品畫廊</h1>
+     <!-- 排序方式：改選項時由 app.js 重畫下方作品。value＝「依據-方向」 -->
+     <div class="sortbar">
+     <label class="sortlabel" for="sortsel">排序方式：</label>
+     <span class="sortsel">
+     <select id="sortsel" aria-label="排序方式">
+     <option value="no-asc">編號小→大</option>
+     <option value="no-desc">編號大→小</option>
+     <option value="date-desc">上傳日期近→遠</option>
+     <option value="date-asc">上傳日期遠→近</option>
+     </select>
+     </span>
+     </div>
+     </div>
+     <main><section>
+     <div id="allworks"></div>
+     </section></main>
+     </div>
+
+<!-- ============================================================
+     頁面 4：馬上報名  id="signup"
+     線上報名兩格 → 營會詳細資訊（簡介、時間地點、費用、課表）
+     ============================================================ -->
+     <div id="signup" class="view">
+     <div class="pagehead">
+     <h1 style="text-align: center;">馬上報名<br class="mbr">《Emoji電力公司》2027 情緒管理營</h1>
+     <main><section>
+    
+     <!-- 營會線上報名 -->
+     <h2 class="signup-title">營會線上報名</h2>
+     <div class="signup2">
+     <div class="card signup-card">
+     <h3>真道會友報名</h3>
+     <p class="s-desc">點擊下方按鈕下載真道 APP，選擇活動頁面進行報名！</p>
+     <p class="s-note hl">※ 本活動繳交完成費用才算報名完成並予以保留名額。</p>
+     <a class="btn s-btn" href="https://truthchurch.s.gy/tcapp" target="_blank" rel="noopener">真道 APP 下載連結 ⚡</a>
+     </div>
+     <div class="card signup-card">
+     <h3>非會友報名</h3>
+     <p class="s-desc">點擊下方按鈕前往 Google 表單填寫報名資料。</p>
+     <p class="s-note hl">※ 填寫完表單請記得完成 ATM 繳費以保留名額。</p>
+     <a class="btn s-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSduo9buTkHyagQ3-dqtahAXddcjssF-SciKy8V9FRWgHzOwSg/viewform" target="_blank" rel="noopener">非會友線上報名表單 📝</a>
+     </div>
+     </div>
+
+    <!-- 營會詳細資訊 -->
+    <h2 class="info-title">營會詳細資訊</h2>
+    <div class="grid">
+    <!-- 課程簡介（佔滿整行） -->
+    <div class="card c1 span-all">
+    <h3>💡 關於 Emoji 電力公司</h3>
+    <p>每個孩子心中都有一隻百變怪，會隨著你的情緒變大變小。牠每天的工作，就是將心中的情緒燃料經過分類、辨識與處理，再放進發電機。這次的訓練營，就是要好好訓練你的百變怪，成為合格的電力公司成員！</p>
+    </div>
+    <div class="info2">
+    <!-- 營會時間與地點（左右並排）-->
+    <div class="card c2 info-card">
+    <h3>📅 營會資訊與資格</h3>
+    <ul class="info-list">
+    <li>招募對象：國小三年級至六年級（額滿為止）</li>
+    <li>活動日期：2027/2/1（一）～ 2027/2/3（三）<small>（當天接送，不過夜）</small></li>
+    <li>打卡時間：08:30 - 17:30</li>
+    <li>活動地點：真道教會R樓<small>（台北市萬華區中華路一段114號R樓）</small></li>
+    <li>聯絡專線：陳先生 0920-459-863</li>
+    </ul>
+    </div>
+    <!-- 報名費用與折扣（左右並排） -->
+    <div class="card c4 info-card">
+    <h3>💰 任務費用與優惠</h3>
+    <ul class="info-list fee-list">
+    <li>早鳥優惠（即日起至 12/31）：NT$ 1,500 元</li>
+    <li>原價報名（01/24 報名截止）：NT$ 2,000 元</li>
+    </ul>
+    <blockquote class="promo">
+    🎉 <strong>作品投稿折扣：</strong>凡參與〈我的情緒百變怪〉投稿即可享100元優惠。<br>
+    🎉 <strong>APP報名折扣：</strong>凡使用真道APP進行報名即可享100元優惠。
+    </blockquote>
+    <p class="info-note">※ 兩優惠不可重疊使用</p>
+    </div>
+    </div>
+
+    <!-- 課表（全寬卡片） -->
+    <div class="card c3 span-all sched-card">
+    <h3>⚡ 課程主題日程表</h3>
+    <div class="sched-wrap">
+    <table class="sched">
+    <thead>
+    <tr><th></th>
+    <th>第一天</th><th>第二天</th><th>第三天</th>
+    </tr></thead><tbody>
+    <!-- 早上時段 -->
+    <tr><td rowspan="2" class="lbl">早上</td>
+    <td>情緒是什麼<br><small>《解鎖Emoji燃料庫》</small></td>
+    <td>想法轉換<br><small>《發電廠紅綠燈》</small></td>
+    <td>自己的情緒<br><small>《打包情緒帶著走》</small></td>
+    </tr>
+    <tr>
+    <td>發現情緒<br><small>《輸送帶上的燃料》</small></td>
+    <td>情緒調節<br><small>《啟動冷卻系統》</small></td>
+    <td>別人的情緒<br><small>《外帶情緒電源》</small></td>
+    </tr>
+
+    <!-- 下午時段 -->
+    <tr class="pm">
+    <td rowspan="2" class="lbl">下午</td>
+    <td>《認識公司老闆》</td>
+    <td>《失控的情緒怪獸》</td>
+    <td rowspan="2" class="merge">《有誰需要電》</td>
+    </tr>
+    <tr class="pm">
+    <td>《尋找隱藏燃料》</td>
+    <td>《電廠防爆計畫》</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    </div>
+    </div>
+    </section></main></div></div>
+
+<footer>© 2027 Bee Kids・真道教會｜Emoji電力公司 情緒管理營</footer>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
