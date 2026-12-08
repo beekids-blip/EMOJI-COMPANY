@@ -291,9 +291,9 @@ function initLightbox() {
 // 9-1 截止日期
 $('deadline').textContent = SITE.deadline;
 
-// 9-2 排序下拉選單：預設「編號 小→大」；選擇後重畫作品畫廊
+// 9-2 排序下拉選單：預設「距離 進→遠」；選擇後重畫作品畫廊
 //     選項的 value 格式是「依據-方向」，例如 date-desc
-$('sortsel').value = 'no-asc';
+$('sortsel').value = 'date-desc';
 $('sortsel').addEventListener('change', e => {
   const [k, d] = e.target.value.split('-');
   sortKey = k;
