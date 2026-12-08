@@ -100,8 +100,7 @@ function workHTML(list, empty) {
      編號 小→大 / 大→小　　上傳日期 近→遠 / 遠→近
    ============================================================ */
 
-let sortKey = 'no';                       // 目前依什麼排：'no'（編號）或 'date'（上傳日期）
-let ready = false;                        // 資料是否已載入完成（還沒好之前，切換排序不重畫）
+let sortKey = 'date';                     // 目前依什麼排：'no'（編號）或 'date'（上傳日期）let ready = false;                        // 資料是否已載入完成（還沒好之前，切換排序不重畫）
 const sortDir = { no: 'asc', date: 'desc' };   // 各自的方向：編號 asc＝小→大；日期 desc＝近→遠
 const DAY = 864e5;                        // 一天有幾毫秒
 
