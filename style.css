@@ -341,10 +341,10 @@ footer {font-size: 12px;padding: 20px 12px;}
 }
 
 /* ============================================================
-16. 首頁-精選畫作輪播
+17. 首頁-精選畫作輪播
 ============================================================ */
 .carousel-viewport {overflow: hidden; width: 100%; position: relative;}
 .carousel-track {display: flex; gap: 16px; transition: transform 0.6s ease; will-change: transform;}
-.carousel-track > * {flex: 0 0 calc((100% - 48px) / 4); min-width: 0; box-sizing: border-box;}
-@media (max-width: 900px) {.carousel-track > * {flex: 0 0 calc((100% - 16px) / 2);}}
-@media (max-width: 540px) {.carousel-track > * {flex: 0 0 100%;}}
+.carousel-track > .empty {flex: 1 1 100%;}
+.carousel-track > .work {flex: 0 0 calc((100% - 48px) / 4); min-width: 0;}
+@media (max-width: 780px) {.carousel-track {gap: 10px;} .carousel-track > .work {flex: 0 0 calc((100% - 10px) / 2);}}
