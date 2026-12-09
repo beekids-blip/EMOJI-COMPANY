@@ -74,9 +74,16 @@
     <div class="card c4"><h3>🎁 投稿好禮</h3><ol><li>完成投稿就抽出十位獲得小禮物</li><li>累積10張共鳴貼紙，就有機會抽到情緒怪物！</li><li>留下姓名及電話，報名《Emoji電力公司》即可折抵 100 元報名費！</li></ol></div>
     </div></section>
     
-    <!-- 本輪精選作品：#featured 由 app.js 填入（試算表「精選畫作」欄＝是 的作品） -->
-    <section><h2>本輪精選作品</h2><div id="featured"></div>
-    <p style="text-align:right"><a class="btn" href="#" onclick="go('gallery');return false">更多作品 →</a></p></section>
+  <!-- 本輪精選作品：#featured 由 app.js 填入（試算表「精選畫作」欄＝是 的作品） -->
+<section>
+  <h2>本輪精選作品</h2>
+  <div class="carousel-viewport" aria-label="本輪精選作品輪播">
+    <div id="featured" class="carousel-track"></div>
+  </div>
+  <p style="text-align:right">
+    <a class="btn" href="#" onclick="go('gallery');return false">更多作品 →</a>
+  </p>
+</section>
     
     <!-- 本輪得獎名單：#winners 由 app.js 填入（試算表「得獎項目」欄） -->
     <section><h2>本輪得獎名單</h2>
