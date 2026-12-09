@@ -343,3 +343,49 @@ if (SITE.qrImage && $('qr')) {
 
 // 9-6 啟用作品放大檢視
 initLightbox();
+
+/* ============================================================
+   10. 首頁的精選畫作輪播
+   ============================================================ */
+let featuredCarouselTimer = null;
+
+function startFeaturedAutoCarousel() {
+  const track = document.getElementById("featured");
+  const viewport = track?.closest(".carousel-viewport");
+  if (!track || !viewport) return;
+
+  if (featuredCarouselTimer) {
+    clearInterval(featuredCarouselTimer);
+    featuredCarouselTimer = null;
+  }
+
+  const items = Array.from(track.children);
+  const visibleCount = 4; // 固定顯示 4 個
+  if (items.length <= visibleCount) {
+    track.style.transform = "translateX(0px)";
+    return;
+  }
+
+  let index = 0;
+  const maxIndex = items.length - visibleCount;
+
+  const updateSlide = () => {
+    const firstItem = items[0];
+    const secondItem = items[1];
+    // 計算單一卡片寬度 + gap 間距
+    const step = secondItem
+      ? secondItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().left
+      : firstItem.getBoundingClientRect().width;
+
+    track.style.transform = `translateX(-${index * step}px)`;
+  };
+
+  // 每 3500 毫秒（3.5 秒）自動輪播一次
+  featuredCarouselTimer = setInterval(() => {
+    index = index >= maxIndex ? 0 : index + 1;
+    updateSlide();
+  }, 3500);
+
+  // 視窗大小改變時重新對齊位置
+  window.addEventListener("resize", updateSlide);
+}
