@@ -78,19 +78,19 @@ const noOf = w => {
    每張卡片＝ 裁切框(圖片) ＋ 右上角編號 ＋「牠是／因為」文字
    裁切的實際效果由 style.css 的 .crop 負責
    ============================================================ */
-function workHTML(list, empty) {
-  return list.length
-    ? '<div class="works">' + list.map(w => `
-        <div class="work">
-          <span class="crop"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(w.image)}" alt="${esc(w.title || '')}"></span>
-          ${noText(w) ? '<span class="w-no">' + esc(noText(w)) + '</span>' : ''}
-          <div>
-            ${w.title ? '<div class="w-title"><span class="w-pre">牠是</span><b>' + esc(w.title) + '</b></div>' : ''}
-            ${w.reason ? '<div class="w-why"><span class="w-pre">因為</span>' + esc(w.reason) + '</div>' : ''}
-          </div>
-        </div>
-      `).join('') + '</div>'
-    : `<div class="empty">${empty}</div>`;
+function workHTML(list, empty, wrapGrid = true) {
+  if (!list.length) return `<div class="empty">${empty}</div>`;
+  const cards = list.map(w => `
+    <div class="work">
+      <span class="crop"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(w.image)}" alt="${esc(w.title || '')}"></span>
+      ${noText(w) ? '<span class="w-no">' + esc(noText(w)) + '</span>' : ''}
+      <div>
+        ${w.title ? '<div class="w-title"><span class="w-pre">牠是</span><b>' + esc(w.title) + '</b></div>' : ''}
+        ${w.reason ? '<div class="w-why"><span class="w-pre">因為</span>' + esc(w.reason) + '</div>' : ''}
+      </div>
+    </div>
+  `).join('');
+  return wrapGrid ? `<div class="works">${cards}</div>` : cards;
 }
 
 
@@ -187,14 +187,21 @@ function galleryHTML(list) {
    ============================================================ */
 function renderWorks() {
   ready = true;
+  const featuredList = SITE.works
+    .filter(w => w.featured)
+    .sort((x, y) => noOf(x) - noOf(y));
+
   $('featured').innerHTML = workHTML(
-    SITE.works.filter(w => w.featured).sort((x, y) => noOf(x) - noOf(y)),
-    '🖼️ 本輪精選作品即將登場，快來投稿吧！'
+    featuredList,
+    '🖼️ 本輪精選作品即將登場，快來投稿吧！',
+    false
   );
   $('allworks').innerHTML = galleryHTML(SITE.works);
   $('winners').innerHTML = SITE.winners
     .map(w => `<div class="win"><span>🏆 ${esc(w.prize)}</span><b>${esc(w.name)}</b></div>`)
     .join('') || '敬請期待';
+
+  startFeaturedAutoCarousel();
 }
 
 
@@ -350,8 +357,8 @@ initLightbox();
 let featuredCarouselTimer = null;
 
 function startFeaturedAutoCarousel() {
-  const track = document.getElementById("featured");
-  const viewport = track?.closest(".carousel-viewport");
+  const track = $('featured');
+  const viewport = track?.closest('.carousel-viewport');
   if (!track || !viewport) return;
 
   if (featuredCarouselTimer) {
@@ -359,12 +366,11 @@ function startFeaturedAutoCarousel() {
     featuredCarouselTimer = null;
   }
 
-  const items = Array.from(track.children);
-  const visibleCount = 4; // 固定顯示 4 個
-  if (items.length <= visibleCount) {
-    track.style.transform = "translateX(0px)";
-    return;
-  }
+  const items = Array.from(track.children).filter(el => el.classList.contains('work'));
+  const visibleCount = 4;
+  track.style.transform = 'translateX(0px)';
+
+  if (items.length <= visibleCount) return;
 
   let index = 0;
   const maxIndex = items.length - visibleCount;
@@ -372,7 +378,6 @@ function startFeaturedAutoCarousel() {
   const updateSlide = () => {
     const firstItem = items[0];
     const secondItem = items[1];
-    // 計算單一卡片寬度 + gap 間距
     const step = secondItem
       ? secondItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().left
       : firstItem.getBoundingClientRect().width;
@@ -380,12 +385,10 @@ function startFeaturedAutoCarousel() {
     track.style.transform = `translateX(-${index * step}px)`;
   };
 
-  // 每 3500 毫秒（3.5 秒）自動輪播一次
   featuredCarouselTimer = setInterval(() => {
     index = index >= maxIndex ? 0 : index + 1;
     updateSlide();
   }, 3500);
 
-  // 視窗大小改變時重新對齊位置
-  window.addEventListener("resize", updateSlide);
+  window.addEventListener('resize', updateSlide, { passive: true });
 }
