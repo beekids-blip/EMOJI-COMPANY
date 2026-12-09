@@ -339,3 +339,12 @@ footer {font-size: 12px;padding: 20px 12px;}
 .sched th:not(:first-child) {width: 29.6%;}
 .sched small {display: inline-block;font-size: .88em;line-height: 1.25;}
 }
+
+/* ============================================================
+16. 首頁-精選畫作輪播
+============================================================ */
+.carousel-viewport {overflow: hidden; width: 100%; position: relative;}
+.carousel-track {display: flex; gap: 16px; transition: transform 0.6s ease; will-change: transform;}
+.carousel-track > * {flex: 0 0 calc((100% - 48px) / 4); min-width: 0; box-sizing: border-box;}
+@media (max-width: 900px) {.carousel-track > * {flex: 0 0 calc((100% - 16px) / 2);}}
+@media (max-width: 540px) {.carousel-track > * {flex: 0 0 100%;}}
