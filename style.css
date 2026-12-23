@@ -21,6 +21,16 @@ a {color: inherit;text-decoration: none;}
 html,body {overflow-x: hidden;}
 img,iframe,video,table {max-width: 100%;}
 
+/* 照片防護：阻止選取、拖曳及長按時的系統選單 */
+img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
 /* ============================================================
 3. 導覽列（頁面最上方的分頁按鈕）
 ============================================================ */
@@ -104,7 +114,7 @@ h2::before {content: "⚡";color: var(--gold);}
 .work .w-title b {font-weight: 800;}
 .work .w-why {padding: 0!important;margin-top: 4px;font-size: 13px;color: var(--cream);opacity: .92;line-height: 1.5;}
 .work .w-pre {font-size: 12px;font-weight: 400;color: #fff;opacity: .65;margin-right: 4px;}
-.work img {cursor: zoom-in;}
+.work .crop {cursor: zoom-in;}
 .work .crop {transition: transform .15s;}
 .work:hover .crop {transform: scale(1.03);}
 
