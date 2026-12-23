@@ -82,7 +82,7 @@ function workHTML(list, empty, wrapGrid = true) {
   if (!list.length) return `<div class="empty">${empty}</div>`;
   const cards = list.map(w => `
     <div class="work">
-      <span class="crop"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(w.image)}" alt="${esc(w.title || '')}"></span>
+      <span class="crop"><img loading="lazy" referrerpolicy="no-referrer" draggable="false" src="${esc(w.image)}" alt="${esc(w.title || '')}"></span>
       ${noText(w) ? '<span class="w-no">' + esc(noText(w)) + '</span>' : ''}
       <div>
         ${w.title ? '<div class="w-title"><span class="w-pre">牠是</span><b>' + esc(w.title) + '</b></div>' : ''}
@@ -262,12 +262,23 @@ function initLightbox() {
 
   // 滑鼠／觸控點擊：點作品圖 → 開啟；點 ✕ 或背景 → 關閉；點 ‹ › → 切換
   document.addEventListener('click', e => {
-    const img = e.target.closest('.work img');
-    if (img) { open(img.closest('.work')); return; }
+    const crop = e.target.closest('.work .crop');
+    if (crop) { open(crop.closest('.work')); return; }
     if (!lb.classList.contains('on')) return;
     if (e.target.closest('.x') || e.target === lb) close();
     else if (e.target.closest('.p')) show(i - 1);
     else if (e.target.closest('.nx')) show(i + 1);
+  });
+
+  // 圖片防護：阻止右鍵選單、拖曳及文字選取。
+  document.addEventListener('contextmenu', e => {
+    if (e.target instanceof Element && e.target.closest('img, .crop, .poster')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', e => {
+    if (e.target instanceof Element && e.target.closest('img')) e.preventDefault();
+  });
+  document.addEventListener('selectstart', e => {
+    if (e.target instanceof Element && e.target.closest('img')) e.preventDefault();
   });
 
   // 鍵盤：Esc 關閉、← → 切換
